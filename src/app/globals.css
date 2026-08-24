@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  /* Core palette — warm ivory, deep charcoal, muted stone, soft taupe, clay accent */
+  --color-ivory: #faf8f3;
+  --color-ivory-deep: #f2ede3;
+  --color-paper: #fffdf9;
+  --color-charcoal: #221f1b;
+  --color-charcoal-soft: #46423a;
+  --color-stone: #6b6459;
+  --color-stone-light: #c7c0b1;
+  --color-taupe: #ddd3c2;
+  --color-taupe-soft: #ece5d8;
+  --color-accent: #8f5c3c;
+  --color-accent-soft: #e7d7c5;
+  --color-line: #e4dccd;
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+
+  --shadow-soft: 0 1px 2px rgba(34, 31, 27, 0.04), 0 12px 32px -16px rgba(34, 31, 27, 0.18);
+  --shadow-lift: 0 2px 4px rgba(34, 31, 27, 0.05), 0 24px 48px -20px rgba(34, 31, 27, 0.22);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-ivory: var(--color-ivory);
+  --color-ivory-deep: var(--color-ivory-deep);
+  --color-paper: var(--color-paper);
+  --color-charcoal: var(--color-charcoal);
+  --color-charcoal-soft: var(--color-charcoal-soft);
+  --color-stone: var(--color-stone);
+  --color-stone-light: var(--color-stone-light);
+  --color-taupe: var(--color-taupe);
+  --color-taupe-soft: var(--color-taupe-soft);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-line: var(--color-line);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --container-content: 78rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01" 1, "cv05" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-charcoal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

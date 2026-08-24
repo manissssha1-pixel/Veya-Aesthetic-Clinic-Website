@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1290" role="img" aria-label="Flowchart: a lead is captured on the landing page, sent through an n8n webhook, validated, stored in CRM, tagged, the team is notified, a confirmation and booking link are sent, booking status is checked, then either the lead is marked booked or a follow-up reminder is sent and rechecked, all converging on a fully tracked record; any step from the webhook through the booking check can instead branch into an error-handling lane that logs the error, alerts the team, and queues a retry or manual review.">
+  <defs>
+    <style>
+      .bg { fill: #faf8f3; }
+      .node-rect { fill: #ffffff; stroke: #46423a; stroke-width: 1.4; }
+      .node-rect.start-end { fill: #ecdccb; stroke: #8f5c3c; }
+      .node-rect.success { fill: #e3e8d7; stroke: #56693f; }
+      .node-rect.warning { fill: #f0e2c4; stroke: #9c6f26; }
+      .node-rect.danger { fill: #f3ddd5; stroke: #a1402b; }
+      .node-label { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 13px; fill: #221f1b; text-anchor: middle; }
+      .node-sublabel { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 10.5px; fill: #6b6459; text-anchor: middle; }
+      .lane-label { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; fill: #6b6459; text-anchor: middle; text-transform: uppercase; }
+      .flow-line { stroke: #46423a; stroke-width: 1.6; fill: none; }
+      .flow-line.dashed { stroke-dasharray: 5 5; stroke: #a1402b; opacity: 0.85; }
+      .flow-line.loop { stroke-dasharray: 4 4; stroke: #9c6f26; fill: none; }
+      .flow-line.success-path { stroke: #56693f; fill: none; }
+      .flow-line.warning-path { stroke: #9c6f26; fill: none; }
+      .lane-divider { stroke: #ddd3c2; stroke-width: 1; stroke-dasharray: 3 4; }
+      .branch-tag { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 10.5px; font-weight: 600; text-anchor: middle; }
+      .bracket { stroke: #a1402b; stroke-width: 1.6; fill: none; opacity: 0.6; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#46423a" />
+    </marker>
+    <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a1402b" />
+    </marker>
+    <marker id="arrow-warning" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c6f26" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#56693f" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1040" height="1290" />
+
+  <text x="255" y="16" class="lane-label">Lead follow-up flow</text>
+  <text x="815" y="16" class="lane-label">Error handling</text>
+  <line x1="650" y1="6" x2="650" y2="860" class="lane-divider" />
+
+  <g class="flow-line">
+    <line x1="255" y1="84" x2="255" y2="116" marker-end="url(#arrow)" />
+    <line x1="255" y1="180" x2="255" y2="212" marker-end="url(#arrow)" />
+    <line x1="255" y1="276" x2="255" y2="308" marker-end="url(#arrow)" />
+    <line x1="255" y1="372" x2="255" y2="404" marker-end="url(#arrow)" />
+    <line x1="255" y1="468" x2="255" y2="500" marker-end="url(#arrow)" />
+    <line x1="255" y1="564" x2="255" y2="596" marker-end="url(#arrow)" />
+    <line x1="255" y1="660" x2="255" y2="692" marker-end="url(#arrow)" />
+    <line x1="255" y1="756" x2="255" y2="788" marker-end="url(#arrow)" />
+  </g>
+
+  <path d="M 210 852 Q 175 872 175 894" class="flow-line success-path" marker-end="url(#arrow-success)" />
+  <path d="M 300 852 Q 375 872 375 894" class="flow-line warning-path" marker-end="url(#arrow-warning)" />
+  <text x="140" y="878" class="branch-tag" fill="#56693f">booked</text>
+  <text x="420" y="878" class="branch-tag" fill="#9c6f26">not booked</text>
+
+  <line x1="175" y1="948" x2="175" y2="980" class="flow-line success-path" marker-end="url(#arrow-success)" />
+  <line x1="375" y1="948" x2="375" y2="980" class="flow-line warning-path" marker-end="url(#arrow-warning)" />
+  <line x1="375" y1="1044" x2="375" y2="1076" class="flow-line warning-path" marker-end="url(#arrow-warning)" />
+
+  <path d="M 175 1034 Q 175 1150 250 1170" class="flow-line success-path" marker-end="url(#arrow-success)" />
+  <path d="M 375 1140 Q 375 1155 300 1170" class="flow-line warning-path" marker-end="url(#arrow-warning)" />
+
+  <path d="M 460 1103 C 560 1103 560 825 407 812" class="flow-line loop" marker-end="url(#arrow-warning)" />
+  <text x="545" y="965" class="node-sublabel" fill="#9c6f26" transform="rotate(90 545 965)">recheck after 48h, up to 2×</text>
+
+  <path d="M 435 126 v 12 M 435 126 h 12 M 435 802 v -12 M 435 802 h 12 M 435 126 v 676" class="bracket" />
+  <path d="M 447 345 H 685" class="flow-line dashed" marker-end="url(#arrow-danger)" />
+  <text x="565" y="333" class="node-sublabel" fill="#a1402b">any step may fail</text>
+
+  <g class="flow-line dashed">
+    <line x1="815" y1="372" x2="815" y2="404" marker-end="url(#arrow-danger)" />
+    <line x1="815" y1="468" x2="815" y2="500" marker-end="url(#arrow-danger)" />
+    <line x1="815" y1="564" x2="815" y2="596" marker-end="url(#arrow-danger)" />
+    <line x1="815" y1="660" x2="815" y2="692" marker-end="url(#arrow-danger)" />
+  </g>
+
+  <g>
+    <rect x="105" y="30" width="300" height="54" rx="4" class="node-rect start-end" />
+    <text x="255" y="53" class="node-label">Lead Captured</text>
+    <text x="255" y="70" class="node-sublabel">Consultation form submitted</text>
+  </g>
+  <g>
+    <rect x="105" y="126" width="300" height="54" rx="4" class="node-rect" />
+    <text x="255" y="149" class="node-label">Webhook Triggered</text>
+    <text x="255" y="166" class="node-sublabel">n8n receives the submission</text>
+  </g>
+  <g>
+    <rect x="105" y="222" width="300" height="54" rx="4" class="node-rect" />
+    <text x="255" y="245" class="node-label">Validate Data</text>
+    <text x="255" y="262" class="node-sublabel">Required fields, real email/phone</text>
+  </g>
+  <g>
+    <rect x="105" y="318" width="300" height="54" rx="4" class="node-rect" />
+    <text x="255" y="341" class="node-label">Store in CRM</text>
+    <text x="255" y="358" class="node-sublabel">New record created in Airtable</text>
+  </g>
+  <g>
+    <rect x="105" y="414" width="300" height="54" rx="4" class="node-rect" />
+    <text x="255" y="437" class="node-label">Apply Tag</text>
+    <text x="255" y="454" class="node-sublabel">"Veya – Skin Confidence"</text>
+  </g>
+  <g>
+    <rect x="105" y="510" width="300" height="54" rx="4" class="node-rect" />
+    <text x="255" y="533" class="node-label">Notify Clinic Team</text>
+    <text x="255" y="550" class="node-sublabel">Slack + email alert</text>
+  </g>
+  <g>
+    <rect x="105" y="606" width="300" height="54" rx="4" class="node-rect" />
+    <text x="255" y="629" class="node-label">Send Confirmation</text>
+    <text x="255" y="646" class="node-sublabel">"We received your request"</text>
+  </g>
+  <g>
+    <rect x="105" y="702" width="300" height="54" rx="4" class="node-rect" />
+    <text x="255" y="725" class="node-label">Send Booking Link</text>
+    <text x="255" y="742" class="node-sublabel">Self-serve scheduling link</text>
+  </g>
+  <g>
+    <rect x="105" y="798" width="300" height="54" rx="4" class="node-rect" />
+    <text x="255" y="821" class="node-label">Check Booking Status</text>
+    <text x="255" y="838" class="node-sublabel">Has the lead scheduled a time?</text>
+  </g>
+
+  <g>
+    <rect x="90" y="894" width="170" height="46" rx="4" class="node-rect success" />
+    <text x="175" y="923" class="node-label">Booked</text>
+  </g>
+  <g>
+    <rect x="290" y="894" width="170" height="46" rx="4" class="node-rect warning" />
+    <text x="375" y="923" class="node-label">Not Booked Yet</text>
+  </g>
+
+  <g>
+    <rect x="90" y="980" width="170" height="54" rx="4" class="node-rect success" />
+    <text x="175" y="1003" class="node-label">Update CRM</text>
+    <text x="175" y="1020" class="node-sublabel">Status: booked</text>
+  </g>
+  <g>
+    <rect x="290" y="980" width="170" height="54" rx="4" class="node-rect warning" />
+    <text x="375" y="1003" class="node-label">Send Follow-Up</text>
+    <text x="375" y="1020" class="node-sublabel">One gentle reminder</text>
+  </g>
+  <g>
+    <rect x="290" y="1076" width="170" height="54" rx="4" class="node-rect warning" />
+    <text x="375" y="1099" class="node-label">Update CRM</text>
+    <text x="375" y="1116" class="node-sublabel">Status: follow-up sent</text>
+  </g>
+
+  <g>
+    <rect x="105" y="1172" width="300" height="54" rx="4" class="node-rect start-end" />
+    <text x="255" y="1195" class="node-label">Lead Fully Tracked</text>
+    <text x="255" y="1212" class="node-sublabel">Every outcome logged, nothing lost</text>
+  </g>
+
+  <g>
+    <rect x="690" y="318" width="250" height="54" rx="4" class="node-rect danger" />
+    <text x="815" y="341" class="node-label">Error Detected</text>
+    <text x="815" y="358" class="node-sublabel">A step fails or times out</text>
+  </g>
+  <g>
+    <rect x="690" y="414" width="250" height="54" rx="4" class="node-rect danger" />
+    <text x="815" y="437" class="node-label">Error Handler Runs</text>
+    <text x="815" y="454" class="node-sublabel">Catches the failure safely</text>
+  </g>
+  <g>
+    <rect x="690" y="510" width="250" height="54" rx="4" class="node-rect danger" />
+    <text x="815" y="533" class="node-label">Log Error</text>
+    <text x="815" y="550" class="node-sublabel">With lead ID and failed step</text>
+  </g>
+  <g>
+    <rect x="690" y="606" width="250" height="54" rx="4" class="node-rect danger" />
+    <text x="815" y="629" class="node-label">Alert Team</text>
+    <text x="815" y="646" class="node-sublabel">Immediate Slack notification</text>
+  </g>
+  <g>
+    <rect x="690" y="702" width="250" height="54" rx="4" class="node-rect danger" />
+    <text x="815" y="725" class="node-label">Retry / Manual Review</text>
+    <text x="815" y="742" class="node-sublabel">3 auto-retries, then a human</text>
+  </g>
+</svg>
