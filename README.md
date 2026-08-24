@@ -3,6 +3,12 @@
 A consultation-first aesthetic clinic website and Meta ad funnel, built as a production-quality Next.js
 application. Two public routes, a documented lead-automation pipeline, and two ready-to-run Meta ads.
 
+## Live links
+
+- **Homepage:** https://veya-aesthetic-clinic-six.vercel.app/
+- **Consultation landing page:** https://veya-aesthetic-clinic-six.vercel.app/consultation
+- **Automation diagram:** https://claude.ai/code/artifact/642fa8f7-4231-472f-925c-bdbb499a35be
+
 ## Overview
 
 Veya is a fictional premium aesthetic clinic. The brief: build a homepage and a dedicated ad landing
